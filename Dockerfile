@@ -1,5 +1,14 @@
-FROM alpine:latest
-RUN apk add --no-cache ca-certificates
-COPY pocketbase /pocketbase
-EXPOSE 10000
-CMD ["/pocketbase", "serve", "--http=0.0.0.0:10000", "--dir", "/var/data/pb_data"]
+FROM alpine:3.18
+
+RUN apk add --no-cache ca-certificates tzdata
+
+WORKDIR /app
+
+COPY pocketbase /app/pocketbase
+COPY pb_data /app/pb_data
+
+RUN chmod +x /app/pocketbase
+
+EXPOSE 8090
+
+CMD ["/app/pocketbase", "serve", "--http=0.0.0.0:8090"]
